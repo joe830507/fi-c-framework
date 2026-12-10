@@ -42,7 +42,9 @@ src/main/webapp/
 | GET  | `/api/tab2-items` | Tab 2 清單 |
 | POST | `/api/tab2-items` | Tab 2 新增 |
 
-錯誤回應格式：`{ "message": "..." }`（400 / 404）。
+錯誤回應格式：`{ "message": "..." }`（400 / 404 / 415 / 500）。
+業務驗證請丟 `ValidationException`（訊息會直接顯示給使用者），找不到資料丟 `NotFoundException`；
+其他未預期例外一律回 500「系統發生錯誤，請稍後再試」並寫入 log。
 
 ## 佔位欄位
 

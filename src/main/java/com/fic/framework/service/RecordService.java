@@ -42,8 +42,8 @@ public class RecordService {
         return store.values().stream()
                 .filter(r -> !StringUtils.hasText(c.getField01()) || r.getName().contains(c.getField01().trim()))
                 .filter(r -> !StringUtils.hasText(c.getField02()) || r.getCode().contains(c.getField02().trim()))
-                .filter(r -> !StringUtils.hasText(c.getField07()) || r.getStatus().equals(c.getField07()))
-                .filter(r -> !StringUtils.hasText(c.getField11()) || r.getCategory().equals(c.getField11()))
+                .filter(r -> !StringUtils.hasText(c.getField07()) || c.getField07().equals(r.getStatus()))
+                .filter(r -> !StringUtils.hasText(c.getField11()) || c.getField11().equals(r.getCategory()))
                 .sorted(Comparator.comparing(RecordDto::getId))
                 .collect(Collectors.toList());
     }
@@ -79,10 +79,10 @@ public class RecordService {
 
     private void validate(RecordDto r) {
         if (!StringUtils.hasText(r.getCode())) {
-            throw new IllegalArgumentException("編號為必填");
+            throw new ValidationException("編號為必填");
         }
         if (!StringUtils.hasText(r.getName())) {
-            throw new IllegalArgumentException("名稱為必填");
+            throw new ValidationException("名稱為必填");
         }
     }
 }

@@ -40,7 +40,7 @@ public class Tab2ItemService {
 
     public Tab2ItemDto create(Tab2ItemDto input) {
         if (!StringUtils.hasText(input.getName())) {
-            throw new IllegalArgumentException("名稱為必填");
+            throw new ValidationException("名稱為必填");
         }
         input.setCreatedDate(LocalDate.now());
         return insert(input);
