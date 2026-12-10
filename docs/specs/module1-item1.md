@@ -4,7 +4,7 @@
 |---|---|
 | 畫面代號 | `module1.item1` |
 | 路徑 | `GET /module1/item1` |
-| JSP / JS | `WEB-INF/views/module1/item1.jsp`、`static/js/module1/item1.js` |
+| JSP / JS | `WEB-INF/views/module1/item1.jsp`（modal：`item1/record-modal.jsp`、`item1/tab2-modal.jsp`）、`static/js/module1/item1.js` |
 | 版本 | v0.1（2026-12-10） |
 
 > 撰寫說明（寫新畫面時可刪除本段）：

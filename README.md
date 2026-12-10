@@ -25,7 +25,7 @@ src/main/java/com/fic/framework/
   dto/            RecordSearchCriteria（14 個篩選條件）、RecordDto、Tab2ItemDto ...
 src/main/webapp/
   WEB-INF/views/common/   共用版面：header（Section 1）、sidebar（Section 2）、CSS/JS 引用
-  WEB-INF/views/module1/  item1.jsp：Tab 1 / Tab 2 / modals
+  WEB-INF/views/module1/  item1.jsp：Tab 1 / Tab 2；item1/*-modal.jsp：各 modal，由 item1.jsp include
   static/js/common/app.js Ajax 包裝、錯誤提示、動態下拉選單
   static/js/module1/      item1.js：頁面邏輯
 ```
