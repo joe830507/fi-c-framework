@@ -1,0 +1,37 @@
+-- =====================================================================
+-- 初始資料：與目前 mock（OptionService / RecordService / Tab2ItemService）一致
+-- =====================================================================
+
+-- 下拉選單
+INSERT INTO SYS_OPTION (OPTION_TYPE, OPTION_VALUE, OPTION_LABEL, SORT_NO) VALUES ('category', 'A',    '類別 A',     1);
+INSERT INTO SYS_OPTION (OPTION_TYPE, OPTION_VALUE, OPTION_LABEL, SORT_NO) VALUES ('category', 'B',    '類別 B',     2);
+INSERT INTO SYS_OPTION (OPTION_TYPE, OPTION_VALUE, OPTION_LABEL, SORT_NO) VALUES ('category', 'C',    '類別 C',     3);
+INSERT INTO SYS_OPTION (OPTION_TYPE, OPTION_VALUE, OPTION_LABEL, SORT_NO) VALUES ('dept',     'D01',  '部門 01',    1);
+INSERT INTO SYS_OPTION (OPTION_TYPE, OPTION_VALUE, OPTION_LABEL, SORT_NO) VALUES ('dept',     'D02',  '部門 02',    2);
+INSERT INTO SYS_OPTION (OPTION_TYPE, OPTION_VALUE, OPTION_LABEL, SORT_NO) VALUES ('dept',     'D03',  '部門 03',    3);
+INSERT INTO SYS_OPTION (OPTION_TYPE, OPTION_VALUE, OPTION_LABEL, SORT_NO) VALUES ('region',   'N',    '北區',       1);
+INSERT INTO SYS_OPTION (OPTION_TYPE, OPTION_VALUE, OPTION_LABEL, SORT_NO) VALUES ('region',   'C',    '中區',       2);
+INSERT INTO SYS_OPTION (OPTION_TYPE, OPTION_VALUE, OPTION_LABEL, SORT_NO) VALUES ('region',   'S',    '南區',       3);
+INSERT INTO SYS_OPTION (OPTION_TYPE, OPTION_VALUE, OPTION_LABEL, SORT_NO) VALUES ('owner',    'U001', '負責人 001', 1);
+INSERT INTO SYS_OPTION (OPTION_TYPE, OPTION_VALUE, OPTION_LABEL, SORT_NO) VALUES ('owner',    'U002', '負責人 002', 2);
+
+-- Tab 1：35 筆測試資料（類別 A/B/C 輪替，每 4 筆一筆停用）
+INSERT INTO M1_RECORD (CODE, NAME, CATEGORY, STATUS, REMARK, CREATED_DATE)
+SELECT 'R' || LPAD(LEVEL, 4, '0'),
+       '測試資料 ' || LEVEL,
+       CASE MOD(LEVEL, 3) WHEN 0 THEN 'A' WHEN 1 THEN 'B' ELSE 'C' END,
+       CASE WHEN MOD(LEVEL, 4) = 0 THEN 'INACTIVE' ELSE 'ACTIVE' END,
+       '備註 ' || LEVEL,
+       TRUNC(SYSDATE) - LEVEL
+  FROM DUAL
+CONNECT BY LEVEL <= 35;
+
+-- Tab 2：5 筆測試資料
+INSERT INTO M1_TAB2_ITEM (NAME, DESCRIPTION, CREATED_DATE)
+SELECT '項目 ' || LEVEL,
+       '說明 ' || LEVEL,
+       TRUNC(SYSDATE) - LEVEL
+  FROM DUAL
+CONNECT BY LEVEL <= 5;
+
+COMMIT;
